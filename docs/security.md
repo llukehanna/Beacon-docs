@@ -37,15 +37,15 @@ The [Trust page](https://beacon.lukeghanna.com/trust) in the app summarises this
 
 ## Model-provider data use
 
-- Claude reads the synthetic source records offline, once per firm, through the Message Batches API (Claude Haiku 4.5) with `npm run extract`. The answers are committed as fixtures. <!-- source: scripts/extract.ts, README.md, docs/architecture.md -->
+- A language model reads the synthetic source records offline, once per firm, through the Message Batches API with `npm run extract`. The answers are committed as fixtures. <!-- source: scripts/extract.ts, README.md, docs/architecture.md -->
 - The seed, the demo and CI read the committed fixtures and need no API key. A visitor pressing Run agent grounds stored answers again and calls no model. <!-- source: README.md, docs/architecture.md -->
 - The recorded run extracted 6,523 values across all 700 firms; 6,228 passed the grounding check. It cost $1.49. Clustering the seed's rejections into rule proposals cost a further $0.04. <!-- source: docs/architecture.md -->
-- The live app can make one kind of Claude call: rule clustering. It runs only when `CLAUDE_CLUSTERING=on`; otherwise a keyword heuristic proposes the rules. <!-- source: server/clustering/choose.ts -->
-- The guard allows at most one Claude clustering call per 10 minutes and 24 per UTC day, across all visitors. Past either limit the heuristic runs instead. <!-- source: server/clustering/choose.ts, server/db/meta.ts -->
+- The live app can make one kind of model call: rule clustering. It runs only when `CLAUDE_CLUSTERING=on`; otherwise a keyword heuristic proposes the rules. <!-- source: server/clustering/choose.ts -->
+- The guard allows at most one model clustering call per 10 minutes and 24 per UTC day, across all visitors. Past either limit the heuristic runs instead. <!-- source: server/clustering/choose.ts, server/db/meta.ts -->
 - Both limits are claimed atomically before the action's transaction opens, so a rolled-back action does not refund them. <!-- source: server/clustering/choose.ts, server/actions/apply.ts -->
-- If the Claude call fails or times out (30 seconds, one retry), the heuristic proposes instead. <!-- source: server/clustering/choose.ts, server/clustering/claude.ts -->
+- If the model call fails or times out (30 seconds, one retry), the heuristic proposes instead. <!-- source: server/clustering/choose.ts, server/clustering/claude.ts -->
 - A clustering call sends the analysts' pass rationales (free text typed by visitors) with each decision's id and a few firm facts such as headcount and deal size. It does not send firm names or ids. <!-- source: server/clustering/claude.ts -->
-- The documented production setup holds one Worker secret, `DATABASE_URL`, sets no `CLAUDE_CLUSTERING` variable and holds no Anthropic key, so as documented here live clustering is the heuristic. Enabling Claude means adding both. <!-- source: README.md, wrangler.jsonc, server/clustering/choose.ts -->
+- The documented production setup holds one Worker secret, `DATABASE_URL`, sets no `CLAUDE_CLUSTERING` variable and holds no model API key, so as documented here live clustering is the heuristic. Enabling the model means adding both. <!-- source: README.md, wrangler.jsonc, server/clustering/choose.ts -->
 - How a model provider retains or uses API inputs is governed by that provider's terms, which this repository does not restate. <!-- source: server/clustering/claude.ts -->
 
 ## AI-risk notes

@@ -51,7 +51,7 @@ Every figure is measured against the synthetic universe's hidden truth; none say
 |                                                                   |                                                                       |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Synthetic firms, each with four mock source records               | 700                                                                   |
-| Values Claude Haiku 4.5 extracted that passed the grounding check | 6,228 of 6,523 (95.5%)                                                |
+| Values the model extracted that passed the grounding check        | 6,228 of 6,523 (95.5%)                                                |
 | Settled values that match the truth                               | 93.3%, on 68.7% of axes                                               |
 | Conflicts where the more trusted source was right                 | 86.6%                                                                 |
 | Abstentions where no source had the value                         | 98.5%                                                                 |
@@ -65,7 +65,7 @@ Every figure is measured against the synthetic universe's hidden truth; none say
 Eleven short [decision records](docs/decisions/README.md) explain the choices that matter, among them:
 
 - [Abstention over guessing](docs/decisions/0004-abstention-over-guessing.md): an empty cell is more useful to an analyst than a confident wrong one.
-- [Claude extraction with a grounding check and recorded fixtures](docs/decisions/0002-claude-extraction-grounding-fixtures.md): every value quotes its source, and the demo, seed and CI need no API key.
+- [LLM extraction with a grounding check and recorded fixtures](docs/decisions/0002-claude-extraction-grounding-fixtures.md): every value quotes its source, and the demo, seed and CI need no API key.
 - [Human approval before rules apply](docs/decisions/0007-human-approval-before-rules-apply.md): the system proposes, an analyst decides.
 - [One rubric module on both sides](docs/decisions/0003-shared-rubric-module.md): the score previewed is the score recorded.
 - [Traits and the rubric are data](docs/decisions/0011-traits-and-rubric-as-data.md): another team's thesis is a new definition, not new code.
@@ -95,7 +95,7 @@ npm run dev       # http://localhost:8080
 
 `npm run check` runs the sanitization guard, lint, the formatting check, both typechecks and the test suite. `npm run e2e` runs the Playwright suite, `npm run eval` the evaluation, and `npm run ontology:doc` regenerates the ontology reference (CI fails if it is out of date).
 
-Rule clustering uses a keyword heuristic by default. To use Claude, set `CLAUDE_CLUSTERING=on` and provide `ANTHROPIC_API_KEY`. The public demo allows at most one Claude call per 10 minutes and 24 per day; everything else falls back to the heuristic.
+Rule clustering uses a keyword heuristic by default. To use the model, set `CLAUDE_CLUSTERING=on` and provide `ANTHROPIC_API_KEY`. The public demo allows at most one model call per 10 minutes and 24 per day; everything else falls back to the heuristic.
 
 ## Project layout
 
@@ -105,7 +105,7 @@ Rule clustering uses a keyword heuristic by default. To use Claude, set `CLAUDE_
 | `server/actions/`    | One module per domain; every write is a named, validated, transactional action                        |
 | `server/enrichment/` | Deterministic mock providers and evidence reconciliation                                              |
 | `server/extraction/` | Mock source records, the extraction prompt contract, the grounding check, fixtures, and the spend cap |
-| `server/clustering/` | Claude and heuristic rule proposers                                                                   |
+| `server/clustering/` | LLM and heuristic rule proposers                                                                      |
 | `server/signals/`    | Synthetic market signals: the pure planner and the scheduled run                                      |
 | `server/mcp/`        | The read-only MCP server's tools                                                                      |
 | `server/seed/`       | 700-firm synthetic universe and a history built by the real actions                                   |

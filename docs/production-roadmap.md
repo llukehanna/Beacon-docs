@@ -4,7 +4,7 @@ Beacon is a demo on synthetic data. This page lists what a production deployment
 
 ## 1. Real data connectors
 
-- **Now.** The four sources (BeaconDB, Deal DB, Filings, Web search) are mock providers: pure functions of provider, firm and axis, with set coverage and error rates (`server/enrichment/providers.ts`). Their "source records" are generated text (`server/extraction/documents.ts`), and the 700-firm universe is generated (`server/seed/universe.ts`). Claude's reading of those records is real and recorded (`server/extraction/`, `fixtures/extraction/`), but the records it reads are not.
+- **Now.** The four sources (BeaconDB, Deal DB, Filings, Web search) are mock providers: pure functions of provider, firm and axis, with set coverage and error rates (`server/enrichment/providers.ts`). Their "source records" are generated text (`server/extraction/documents.ts`), and the 700-firm universe is generated (`server/seed/universe.ts`). The model's reading of those records is real and recorded (`server/extraction/`, `fixtures/extraction/`), but the records it reads are not.
 - **Production needs.** Connectors to licensed data sources behind the same observation shape, with the licence terms deciding what may be stored and shown. A refresh cadence per source, with stored records versioned so that a changed source triggers re-extraction and the drift review rather than a silent overwrite. Per-source rate limits, retries and failure reporting. The grounding check, the conflict and abstention rules, and the fixture-style recorded answers carry over unchanged; the mock error rates would be replaced by measured ones (see item 4).
 
 ## 2. Sign-in and permissions
@@ -14,7 +14,7 @@ Beacon is a demo on synthetic data. This page lists what a production deployment
 
 ## 3. Monitoring
 
-- **Now.** Cloudflare Worker observability is switched on (`wrangler.jsonc`). Extraction spend is capped and recorded per firm (`server/extraction/budget.ts`, fixtures with tokens and cost), and live Claude clustering is limited to one call per 10 minutes and 24 per day (`server/clustering/choose.ts`). The app has no error tracking, latency dashboards or alerting of its own.
+- **Now.** Cloudflare Worker observability is switched on (`wrangler.jsonc`). Extraction spend is capped and recorded per firm (`server/extraction/budget.ts`, fixtures with tokens and cost), and live model clustering is limited to one call per 10 minutes and 24 per day (`server/clustering/choose.ts`). The app has no error tracking, latency dashboards or alerting of its own.
 - **Production needs.** Error reporting for the Worker and the browser, request latency per route against a stated target, and alerts on failed or stalled extraction batches. Model spend and token use tracked per run and per mandate, with an alert before a budget is reached rather than only a cap that stops the run.
 
 ## 4. Evaluation on real data

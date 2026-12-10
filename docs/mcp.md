@@ -74,16 +74,9 @@ Reply: `{ rules: [{ ruleId, status, predicate, model, scope, rationale, rational
 
 ## Connecting a client
 
-Claude Code:
+Point any MCP client that speaks streamable HTTP at `https://beacon.lukeghanna.com/api/mcp`. To act as a different persona, send the header `X-Beacon-Persona: compliance` (or another persona).
 
-```sh
-claude mcp add --transport http beacon https://beacon.lukeghanna.com/api/mcp
-# a different persona:
-claude mcp add --transport http beacon-compliance https://beacon.lukeghanna.com/api/mcp \
-  --header "X-Beacon-Persona: compliance"
-```
-
-Or in a project's `.mcp.json`, or in Claude Desktop's config through the `mcp-remote` bridge:
+In a project's `.mcp.json`, or in a desktop client's config through the `mcp-remote` bridge:
 
 ```json
 {

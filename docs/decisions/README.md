@@ -7,7 +7,7 @@ Status is one of **Accepted** (in the code), **Proposed** (written down, not ena
 | # | Decision | Status |
 | --- | --- | --- |
 | [0001](0001-osdk-shaped-data-seam.md) | Keep the screens on an OSDK-shaped data seam | Accepted |
-| [0002](0002-claude-extraction-grounding-fixtures.md) | Claude extraction with a grounding check, recorded offline as fixtures | Accepted |
+| [0002](0002-claude-extraction-grounding-fixtures.md) | LLM extraction with a grounding check, recorded offline as fixtures | Accepted |
 | [0003](0003-shared-rubric-module.md) | One rubric module imported by the browser and the server | Superseded in part by 0011 |
 | [0004](0004-abstention-over-guessing.md) | Abstain or surface a conflict instead of guessing | Accepted |
 | [0005](0005-deterministic-providers.md) | Deterministic mock providers with known ground truth | Accepted |

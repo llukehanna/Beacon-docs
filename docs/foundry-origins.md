@@ -11,7 +11,7 @@ This page maps each Foundry concept to what it became here, what was lost or gai
 | 30 Actions (function-backed + declarative)            | 18 actions in `server/actions/` (every one the UI or seed calls)                                                                                                            |
 | 39 TypeScript v1 Functions                            | Query functions in `server/functions/` plus pure modules in `shared/` and `server/`                                                                                         |
 | Functions-backed rubric + client mirror + parity test | A redesigned public rubric (v2) in one module imported by both sides (no parity test needed)                                                                                |
-| AIP Logic for rejection clustering                    | Claude (`claude-opus-5-5`, structured output) behind a flag, with a grounding check and a deterministic fallback; plus offline Claude extraction under a grounding contract    |
+| AIP Logic for rejection clustering                    | An LLM (structured output) behind a flag, with a grounding check and a deterministic fallback; plus offline LLM extraction under a grounding contract                       |
 | OSDK + `@osdk/react` hooks                            | `src/data/hooks.ts`: same hook names over TanStack Query                                                                                                                    |
 | Application screens                                   | React screens over those hooks, later rebuilt on a design-token system                                                                                                      |
 | OAuth + organization marking on every action          | Open demo: single shared analyst, nightly reset, throttles and row ceilings                                                                                                 |
@@ -56,9 +56,9 @@ This page maps each Foundry concept to what it became here, what was lost or gai
 - **Gained.** No client/server parity test, because there is one implementation. Each stored score names the rubric version that produced it, and another team's thesis is a new definition rather than new code.
 - **Why.** See [0003](decisions/0003-shared-rubric-module.md) and [0011](decisions/0011-traits-and-rubric-as-data.md).
 
-### AIP Logic becomes offline Claude extraction and a grounding contract
+### AIP Logic becomes offline LLM extraction and a grounding contract
 
-- **Here.** Rejection clustering calls Claude (`claude-opus-5-5`, structured output) and falls back to a keyword heuristic when Claude is off, throttled or failing; both go through the same grounding check, and a person approves a rule before it screens anything ([0007](decisions/0007-human-approval-before-rules-apply.md)). Added in this repository: Claude reads each firm's source records once, offline, and every value must be backed by a word-for-word quote ([0002](decisions/0002-claude-extraction-grounding-fixtures.md)). Where sources are silent or disagree, the agent abstains or raises a conflict ([0004](decisions/0004-abstention-over-guessing.md)).
+- **Here.** Rejection clustering calls a language model (structured output) and falls back to a keyword heuristic when the model is off, throttled or failing; both go through the same grounding check, and a person approves a rule before it screens anything ([0007](decisions/0007-human-approval-before-rules-apply.md)). Added in this repository: a language model reads each firm's source records once, offline, and every value must be backed by a word-for-word quote ([0002](decisions/0002-claude-extraction-grounding-fixtures.md)). Where sources are silent or disagree, the agent abstains or raises a conflict ([0004](decisions/0004-abstention-over-guessing.md)).
 - **Not carried over.** Foundry provides hosted authoring and running of AIP Logic functions; here the prompt and its checks are code in this repository.
 - **Gained.** The prompt, the output schema and the grounding check are code with tests. Model answers are committed as fixtures with their tokens and cost, so the demo, CI and the evaluation need no API key and give the same answer every time.
 - **Why.** A public demo should not pay for, or vary with, each visitor's click.
@@ -98,7 +98,7 @@ This page maps each Foundry concept to what it became here, what was lost or gai
 - **The data.** A synthetic 700-firm universe with invented names. Enrichment providers are deterministic mocks with neutral names that cite `.example` URLs.
 - **The taxonomy.** Generic geographies, products, and sectors.
 - **Evidence.** Values come with the quote that supports them, and an answer without one is dropped.
-- **Rule clustering.** Claude replaces AIP Logic. A keyword heuristic runs whenever Claude is off, throttled, or unavailable, and both go through the same grounding check.
+- **Rule clustering.** An LLM replaces AIP Logic. A keyword heuristic runs whenever the model is off, throttled, or unavailable, and both go through the same grounding check.
 
 ## Deliberately left out
 
